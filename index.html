@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── CSS Variables ─── */
+    :root {
+      --rose:       #c9788a;
+      --blush:      #f0d0d8;
+      --gold:       #c8a96e;
+      --cream:      #fdf7f2;
+      --deep:       #1a1118;
+      --muted:      #7a6472;
+      --card-bg:    rgba(255,255,255,0.06);
+      --border:     rgba(200,169,110,0.22);
+      --shadow:     0 8px 48px rgba(26,17,24,0.38);
+      --radius:     18px;
+      --transition: 0.45s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--deep);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Animated Background ─── */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(201,120,138,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(200,169,110,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 100% 80% at 50% 50%, rgba(26,17,24,1) 40%, #120d11 100%);
+      pointer-events: none;
+    }
+
+    /* floating bokeh particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatUp var(--dur) var(--delay) ease-in-out infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(1);   opacity: 0; }
+      15%  { opacity: var(--max-op); }
+      85%  { opacity: var(--max-op); }
+      100% { transform: translateY(-110vh) scale(0.4); opacity: 0; }
+    }
+
+    /* ─── Wrapper ─── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      text-align: center;
+      padding: 100px 0 60px;
+      animation: fadeDown 1.2s var(--transition) both;
+    }
+    @keyframes fadeDown {
+      from { opacity:0; transform:translateY(-30px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+      opacity: 0.8;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, var(--cream) 30%, var(--gold) 70%, var(--rose) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      margin-top: 24px;
+      font-size: 1rem;
+      font-weight: 200;
+      letter-spacing: 0.08em;
+      color: var(--blush);
+      opacity: 0.75;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    .hero-divider {
+      margin: 36px auto;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ─── Section Cards ─── */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 28px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      animation: fadeUp 0.9s both;
+    }
+    .section-card:hover {
+      border-color: rgba(200,169,110,0.45);
+      box-shadow: var(--shadow);
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(40px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .section-card:nth-child(1) { animation-delay: 0.25s; }
+    .section-card:nth-child(2) { animation-delay: 0.40s; }
+    .section-card:nth-child(3) { animation-delay: 0.55s; }
+
+    /* ─── Accordion Header ─── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 32px;
+      cursor: pointer;
+      user-select: none;
+      gap: 16px;
+    }
+    .section-header:hover .section-icon { transform: scale(1.12); }
+
+    .section-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .section-icon {
+      font-size: 1.6rem;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+    }
+
+    .section-subtitle {
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .chevron {
+      width: 22px;
+      height: 22px;
+      border-right: 1.5px solid var(--gold);
+      border-bottom: 1.5px solid var(--gold);
+      transform: rotate(45deg);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+    .section-card.open .chevron { transform: rotate(-135deg); }
+
+    /* ─── Accordion Body ─── */
+    .section-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.65s cubic-bezier(0.22,1,0.36,1),
+                  padding 0.45s ease;
+    }
+    .section-card.open .section-body {
+      max-height: 4000px;
+    }
+    .section-body-inner {
+      padding: 0 32px 32px;
+    }
+
+    /* ─── Loading State ─── */
+    .loading-state {
+      text-align: center;
+      padding: 40px 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .loading-dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin: 0 3px;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+    .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulse {
+      0%,100% { opacity:0.2; transform:scale(1); }
+      50% { opacity:1; transform:scale(1.4); }
+    }
+
+    /* ─── Image Grid ─── */
+    #images-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .img-card {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .img-card:hover {
+      transform: scale(1.04) translateY(-3px);
+      box-shadow: 0 16px 48px rgba(26,17,24,0.6);
+      border-color: rgba(200,169,110,0.5);
+    }
+    .img-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+    .img-card:hover img { transform: scale(1.08); }
+
+    .img-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,17,24,0.75) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+    }
+    .img-card:hover .img-card-overlay { opacity: 1; }
+
+    .img-card-title {
+      font-size: 0.72rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .img-empty, .audio-empty {
+      text-align: center;
+      padding: 48px 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+    }
+
+    /* ─── Lightbox ─── */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #lightbox.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lb-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(12,8,11,0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .lb-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 60px 70px;
+    }
+
+    .lb-img-wrap {
+      position: relative;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #lb-image {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 30px 100px rgba(0,0,0,0.7);
+      object-fit: contain;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      transform-origin: center;
+      cursor: zoom-in;
+      user-select: none;
+      touch-action: none;
+    }
+    #lb-image.zoomed { cursor: zoom-out; }
+
+    #lb-caption {
+      position: absolute;
+      bottom: 22px;
+      left: 0; right: 0;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(253,247,242,0.7);
+      letter-spacing: 0.05em;
+    }
+
+    .lb-btn {
+      position: absolute;
+      z-index: 2;
+      background: rgba(200,169,110,0.12);
+      border: 1px solid rgba(200,169,110,0.3);
+      color: var(--gold);
+      border-radius: 50%;
+      width: 50px; height: 50px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.25s, border-color 0.25s;
+      font-size: 1.2rem;
+      backdrop-filter: blur(6px);
+    }
+    .lb-btn:hover {
+      background: rgba(200,169,110,0.25);
+      border-color: var(--gold);
+      transform: scale(1.1);
+    }
+
+    #lb-close { top: 22px; right: 22px; font-size: 1.5rem; }
+    #lb-prev  { left: 18px;  top: 50%; transform: translateY(-50%); }
+    #lb-next  { right: 18px; top: 50%; transform: translateY(-50%); }
+    #lb-prev:hover { transform: translateY(-50%) scale(1.1); }
+    #lb-next:hover { transform: translateY(-50%) scale(1.1); }
+
+    #lb-counter {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* zoom controls */
+    .lb-zoom-controls {
+      position: absolute;
+      bottom: 22px;
+      right: 22px;
+      display: flex;
+      gap: 8px;
+    }
+    .lb-zoom-btn {
+      background: rgba(200,169,110,0.12);
+      border: 1px solid rgba(200,169,110,0.3);
+      color: var(--gold);
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      backdrop-filter: blur(6px);
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .lb-zoom-btn:hover {
+      background: rgba(200,169,110,0.25);
+      border-color: var(--gold);
+    }
+
+    /* ─── Audio List ─── */
+    #audio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .audio-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+      user-select: none;
+    }
+    .audio-card:hover {
+      background: rgba(200,169,110,0.07);
+      border-color: rgba(200,169,110,0.35);
+      transform: translateX(4px);
+    }
+    .audio-card.playing {
+      background: rgba(201,120,138,0.1);
+      border-color: rgba(201,120,138,0.45);
+    }
+
+    .audio-play-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(200,169,110,0.12);
+      border: 1px solid rgba(200,169,110,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.25s, transform 0.25s;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+    .audio-card:hover .audio-play-btn,
+    .audio-card.playing .audio-play-btn {
+      background: rgba(200,169,110,0.25);
+      transform: scale(1.08);
+    }
+    .audio-card.playing .audio-play-btn {
+      background: rgba(201,120,138,0.2);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    .audio-info { flex: 1; min-width: 0; }
+
+    .audio-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-now-playing {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-top: 3px;
+      display: none;
+    }
+    .audio-card.playing .audio-now-playing { display: block; }
+
+    /* animated equalizer bars */
+    .eq-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .audio-card.playing .eq-bars { display: flex; }
+    .audio-card.playing.paused .eq-bars span { animation-play-state: paused; }
+
+    .eq-bars span {
+      display: inline-block;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--rose);
+      animation: eq var(--s) ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(1) { --s:0.55s; height:60%; }
+    .eq-bars span:nth-child(2) { --s:0.40s; height:100%; animation-delay:0.1s; }
+    .eq-bars span:nth-child(3) { --s:0.65s; height:70%; animation-delay:0.05s; }
+    .eq-bars span:nth-child(4) { --s:0.45s; height:40%; animation-delay:0.15s; }
+    @keyframes eq {
+      from { transform: scaleY(0.3); }
+      to   { transform: scaleY(1); }
+    }
+
+    /* ─── Heartfelt Note section ─── */
+    .note-section {
+      text-align: center;
+      padding: 24px 32px;
+    }
+    .note-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(253,247,242,0.75);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .note-signature {
+      margin-top: 24px;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.65;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      text-align: center;
+      padding: 48px 0 24px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.5;
+    }
+
+    /* ─── Mobile ─── */
+    @media (max-width: 600px) {
+      .section-header { padding: 22px 20px; }
+      .section-body-inner { padding: 0 20px 24px; }
+      #images-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+      .lb-inner { padding: 50px 50px; }
+      #lb-prev { left: 6px; }
+      #lb-next { right: 6px; }
+      .hero { padding: 70px 0 48px; }
+    }
+
+    /* ─── Utility ─── */
+    .sr-only {
+      position: absolute; width:1px; height:1px;
+      padding:0; margin:-1px; overflow:hidden;
+      clip:rect(0,0,0,0); border:0;
+    }
+    .fade-in { animation: fadeIn 0.5s ease both; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lb-backdrop" id="lb-backdrop"></div>
+    <div class="lb-inner">
+      <button class="lb-btn" id="lb-close" aria-label="Close">&times;</button>
+      <button class="lb-btn" id="lb-prev" aria-label="Previous">&#8592;</button>
+      <div class="lb-img-wrap">
+        <img id="lb-image" src="" alt="" draggable="false" />
+        <p id="lb-caption"></p>
+      </div>
+      <button class="lb-btn" id="lb-next" aria-label="Next">&#8594;</button>
+      <span id="lb-counter" aria-live="polite"></span>
+      <div class="lb-zoom-controls">
+        <button class="lb-zoom-btn" id="lb-zoom-in"  aria-label="Zoom in">+</button>
+        <button class="lb-zoom-btn" id="lb-zoom-out" aria-label="Zoom out">−</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden audio element -->
+  <audio id="global-audio" preload="none"></audio>
+
+  <!-- Main -->
+  <main class="wrapper">
+
+    <!-- Hero -->
+    <header class="hero">
+      <p class="hero-eyebrow">A Little Something for You</p>
+      <h1 class="hero-title">Happy Birthday</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-subtitle">
+        Today, the universe paused for a moment — just to celebrate you.
+      </p>
+    </header>
+
+    <!-- Heartfelt Note -->
+    <div class="section-card">
+      <div class="note-section">
+        <p class="note-text">
+          Every memory we've made is a thread in the most beautiful story.
+          This little corner of the internet is yours — our moments, our music, our memories.
+        </p>
+        <p class="note-signature">Made with love &nbsp;✦&nbsp; Always</p>
+      </div>
+    </div>
+
+    <!-- Explore Memories -->
+    <div class="section-card" id="card-memories">
+      <div class="section-header" role="button" tabindex="0"
+           aria-expanded="false" aria-controls="body-memories"
+           onclick="toggleSection('memories')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')toggleSection('memories')">
+        <div class="section-left">
+          <span class="section-icon">🌸</span>
+          <div>
+            <h2 class="section-title">Explore Memories</h2>
+            <p class="section-subtitle">Our story in pictures</p>
+          </div>
+        </div>
+        <div class="chevron" aria-hidden="true"></div>
+      </div>
+      <div class="section-body" id="body-memories">
+        <div class="section-body-inner">
+          <div id="images-loading" class="loading-state">
+            <span class="loading-dot"></span>
+            <span class="loading-dot"></span>
+            <span class="loading-dot"></span>
+          </div>
+          <div id="images-grid" role="list" aria-label="Photo memories"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Music Corner -->
+    <div class="section-card" id="card-music">
+      <div class="section-header" role="button" tabindex="0"
+           aria-expanded="false" aria-controls="body-music"
+           onclick="toggleSection('music')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')toggleSection('music')">
+        <div class="section-left">
+          <span class="section-icon">🎵</span>
+          <div>
+            <h2 class="section-title">Music Corner</h2>
+            <p class="section-subtitle">Songs that remind me of you</p>
+          </div>
+        </div>
+        <div class="chevron" aria-hidden="true"></div>
+      </div>
+      <div class="section-body" id="body-music">
+        <div class="section-body-inner">
+          <div id="audio-loading" class="loading-state">
+            <span class="loading-dot"></span>
+            <span class="loading-dot"></span>
+            <span class="loading-dot"></span>
+          </div>
+          <div id="audio-list" role="list" aria-label="Songs playlist"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>crafted with &hearts; just for you</span>
+  </footer>
+
+  <!-- media.js -->
+  <script src="media.js"></script>
+
+  <script>
+    /* ── Particles ── */
+    (function() {
+      const container = document.getElementById('particles');
+      const colors = ['rgba(201,120,138,', 'rgba(200,169,110,', 'rgba(240,208,216,'];
+      for (let i = 0; i < 28; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = 3 + Math.random() * 6;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const op = (0.05 + Math.random() * 0.18).toFixed(2);
+        p.style.cssText = `
+          width:${size}px; height:${size}px;
+          background:${color}0.7);
+          left:${Math.random()*100}%;
+          bottom:${Math.random()*20}%;
+          --dur:${12+Math.random()*18}s;
+          --delay:${Math.random()*14}s;
+          --max-op:${op};
+        `;
+        container.appendChild(p);
+      }
+    })();
+
+    /* ── Accordion toggle ── */
+    const openSections = new Set();
+
+    function toggleSection(id) {
+      const card   = document.getElementById('card-' + id);
+      const header = card.querySelector('.section-header');
+      const body   = document.getElementById('body-' + id);
+      const isOpen = openSections.has(id);
+
+      if (isOpen) {
+        openSections.delete(id);
+        card.classList.remove('open');
+        header.setAttribute('aria-expanded', 'false');
+      } else {
+        openSections.add(id);
+        card.classList.add('open');
+        header.setAttribute('aria-expanded', 'true');
+
+        // lazy-load content on first open
+        if (id === 'memories' && !card.dataset.loaded) {
+          card.dataset.loaded = 'true';
+          if (typeof loadImages === 'function') loadImages();
+        }
+        if (id === 'music' && !card.dataset.loaded) {
+          card.dataset.loaded = 'true';
+          if (typeof loadAudio === 'function') loadAudio();
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "images": [
+    {
+      "name": "doll.jpg",
+      "title": "Doll",
+      "url": "https://itsnjedits.github.io/bday/images/doll.jpg",
+      "type": "image"
+    },
+    {
+      "name": "download (12).jpg",
+      "title": "Download (12)",
+      "url": "https://itsnjedits.github.io/bday/images/download%20%2812%29.jpg",
+      "type": "image"
+    },
+    {
+      "name": "download (17).jpg",
+      "title": "Download (17)",
+      "url": "https://itsnjedits.github.io/bday/images/download%20%2817%29.jpg",
+      "type": "image"
+    },
+    {
+      "name": "download (21).jpg",
+      "title": "Download (21)",
+      "url": "https://itsnjedits.github.io/bday/images/download%20%2821%29.jpg",
+      "type": "image"
+    },
+    {
+      "name": "download (26).jpg",
+      "title": "Download (26)",
+      "url": "https://itsnjedits.github.io/bday/images/download%20%2826%29.jpg",
+      "type": "image"
+    },
+    {
+      "name": "download (29).jpg",
+      "title": "Download (29)",
+      "url": "https://itsnjedits.github.io/bday/images/download%20%2829%29.jpg",
+      "type": "image"
+    }
+  ],
+  "audio": [
+    {
+      "name": "Bewajah - Full Video Song _ Sanam Teri Kasam _ Harshvardhan Rane _ Himesh Reshammiya.mp3",
+      "title": "Bewajah Full Video Song Sanam Teri Kasam Harshvardhan Rane Himesh Reshammiya",
+      "url": "https://itsnjedits.github.io/bday/audio/Bewajah%20-%20Full%20Video%20Song%20_%20Sanam%20Teri%20Kasam%20_%20Harshvardhan%20Rane%20_%20Himesh%20Reshammiya.mp3",
+      "type": "audio"
+    },
+    {
+      "name": "Chahun Main Ya Naa Lo-Fi Mix _ DJ ANIK8 _ Arijit Singh, Palak Muchhal _ Aashiqui 2 _ Bhushan K.mp3",
+      "title": "Chahun Main Ya Naa Lo Fi Mix Dj Anik8 Arijit Singh, Palak Muchhal Aashiqui 2 Bhushan K",
+      "url": "https://itsnjedits.github.io/bday/audio/Chahun%20Main%20Ya%20Naa%20Lo-Fi%20Mix%20_%20DJ%20ANIK8%20_%20Arijit%20Singh%2C%20Palak%20Muchhal%20_%20Aashiqui%202%20_%20Bhushan%20K.mp3",
+      "type": "audio"
+    },
+    {
+      "name": "tera mera hai pyar amar (from _ishq murshid_).mp3",
+      "title": "Tera Mera Hai Pyar Amar (From Ishq Murshid )",
+      "url": "https://itsnjedits.github.io/bday/audio/tera%20mera%20hai%20pyar%20amar%20%28from%20_ishq%20murshid_%29.mp3",
+      "type": "audio"
+    },
+    {
+      "name": "tu pyar hai kisi aur ka.mp3",
+      "title": "Tu Pyar Hai Kisi Aur Ka",
+      "url": "https://itsnjedits.github.io/bday/audio/tu%20pyar%20hai%20kisi%20aur%20ka.mp3",
+      "type": "audio"
+    },
+    {
+      "name": "TUM HO - MOHIT CHAUHAN [SLOWED].mp3",
+      "title": "Tum Ho Mohit Chauhan [Slowed]",
+      "url": "https://itsnjedits.github.io/bday/audio/TUM%20HO%20-%20MOHIT%20CHAUHAN%20%5BSLOWED%5D.mp3",
+      "type": "audio"
+    }
+  ]
+}
