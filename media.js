@@ -51,16 +51,14 @@ function fetchMedia() {
 
 /**
  * loadImages()
- * Called by accordion toggle (first open of Memories section).
+ * Called when Memories section is first opened.
  */
 function loadImages() {
   const grid    = document.getElementById('images-grid');
   const loading = document.getElementById('images-loading');
 
   fetchMedia().then(() => {
-    // hide loader
     if (loading) loading.style.display = 'none';
-
     if (!grid) return;
 
     if (allImages.length === 0) {
@@ -75,23 +73,22 @@ function loadImages() {
       card.setAttribute('role', 'listitem');
       card.setAttribute('tabindex', '0');
       card.setAttribute('aria-label', img.title);
-      card.style.animationDelay = (index * 0.04) + 's';
+      card.style.animationDelay = (index * 0.05) + 's';
 
       const el = document.createElement('img');
       el.alt      = img.title;
-      el.loading  = 'lazy';                    // native lazy loading
+      el.loading  = 'lazy';
       el.decoding = 'async';
-      el.src      = img.url;                   // set src (lazy attr handles deferral)
+      el.src      = img.url;
 
       const overlay = document.createElement('div');
       overlay.className = 'img-card-overlay';
-      overlay.innerHTML = `<span class="img-card-title">${escHtml(img.title)}</span>`;
+      overlay.innerHTML = '<span class="img-card-title">' + escHtml(img.title) + '</span>';
 
       card.appendChild(el);
       card.appendChild(overlay);
       grid.appendChild(card);
 
-      // open lightbox on click or Enter/Space
       const openLb = () => openLightbox(index);
       card.addEventListener('click', openLb);
       card.addEventListener('keydown', e => {
@@ -103,14 +100,12 @@ function loadImages() {
 
 /* ── LIGHTBOX ── */
 
-let lbIndex   = 0;        // current image index
-let lbScale   = 1;        // current zoom scale
-let lbDragging = false;
-let lbDragStart = { x:0, y:0 };
-let lbTranslate = { x:0, y:0 };
-
-// pinch-to-zoom state
-let lbPinchDist = 0;
+let lbIndex      = 0;
+let lbScale      = 1;
+let lbDragging   = false;
+let lbDragStart  = { x:0, y:0 };
+let lbTranslate  = { x:0, y:0 };
+let lbPinchDist  = 0;
 let lbPinchActive = false;
 
 const lbEl      = () => document.getElementById('lightbox');
@@ -122,20 +117,15 @@ function openLightbox(index) {
   lbIndex = index;
   lbScale = 1;
   lbTranslate = { x:0, y:0 };
-
   const lb = lbEl();
   lb.classList.add('active');
   document.body.style.overflow = 'hidden';
-
   renderLightboxImage(lbIndex, 'none');
-
-  // preload neighbours
   preloadNeighbours(lbIndex);
 }
 
 function closeLightbox() {
-  const lb = lbEl();
-  lb.classList.remove('active');
+  lbEl().classList.remove('active');
   document.body.style.overflow = '';
   resetZoom();
 }
@@ -147,7 +137,6 @@ function renderLightboxImage(index, direction) {
   const data    = allImages[index];
   if (!data) return;
 
-  // fade out
   img.style.opacity   = '0';
   img.style.transform = direction === 'next'
     ? 'translateX(60px) scale(0.96)'
@@ -156,12 +145,10 @@ function renderLightboxImage(index, direction) {
     : 'scale(0.97)';
 
   setTimeout(() => {
-    img.src         = data.url;
-    img.alt         = data.title;
+    img.src             = data.url;
+    img.alt             = data.title;
     caption.textContent = data.title;
     counter.textContent = (index + 1) + ' / ' + allImages.length;
-
-    // fade in
     img.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
     img.style.opacity    = '1';
     img.style.transform  = 'translateX(0) scale(1)';
@@ -187,7 +174,7 @@ function preloadNeighbours(index) {
 function applyZoom() {
   const img = lbImg();
   img.style.transition = 'transform 0.3s ease';
-  img.style.transform  = `translate(${lbTranslate.x}px, ${lbTranslate.y}px) scale(${lbScale})`;
+  img.style.transform  = 'translate(' + lbTranslate.x + 'px, ' + lbTranslate.y + 'px) scale(' + lbScale + ')';
   img.classList.toggle('zoomed', lbScale > 1);
 }
 
@@ -208,44 +195,34 @@ function zoomOut() { lbScale = Math.max(lbScale - 0.5, 1); if (lbScale === 1) lb
 /* ── Lightbox event wiring ── */
 document.addEventListener('DOMContentLoaded', function() {
 
-  // close button
   document.getElementById('lb-close').addEventListener('click', closeLightbox);
-
-  // backdrop click = close
   document.getElementById('lb-backdrop').addEventListener('click', closeLightbox);
-
-  // prev / next
   document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropagation(); lbNavigate(-1); });
   document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); lbNavigate(1);  });
-
-  // zoom buttons
   document.getElementById('lb-zoom-in').addEventListener('click',  e => { e.stopPropagation(); zoomIn();  });
   document.getElementById('lb-zoom-out').addEventListener('click', e => { e.stopPropagation(); zoomOut(); });
 
-  // click on image toggles zoom
   document.getElementById('lb-image').addEventListener('click', e => {
     e.stopPropagation();
     lbScale === 1 ? zoomIn() : resetZoom();
   });
 
-  // keyboard
   document.addEventListener('keydown', e => {
     const lb = lbEl();
     if (!lb.classList.contains('active')) return;
-    if (e.key === 'Escape')      closeLightbox();
-    if (e.key === 'ArrowLeft')   lbNavigate(-1);
-    if (e.key === 'ArrowRight')  lbNavigate(1);
-    if (e.key === '+')           zoomIn();
-    if (e.key === '-')           zoomOut();
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft')  lbNavigate(-1);
+    if (e.key === 'ArrowRight') lbNavigate(1);
+    if (e.key === '+')          zoomIn();
+    if (e.key === '-')          zoomOut();
   });
 
   /* ── Touch / swipe ── */
-  let touchStartX = 0, touchStartY = 0, touchStartDist = 0;
+  let touchStartX = 0, touchStartY = 0;
   const lbInner = document.querySelector('.lb-inner');
 
   lbInner.addEventListener('touchstart', e => {
     if (e.touches.length === 2) {
-      // pinch start
       lbPinchActive = true;
       const dx = e.touches[0].clientX - e.touches[1].clientX;
       const dy = e.touches[0].clientY - e.touches[1].clientY;
@@ -262,8 +239,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const dx = e.touches[0].clientX - e.touches[1].clientX;
       const dy = e.touches[0].clientY - e.touches[1].clientY;
       const newDist = Math.hypot(dx, dy);
-      const ratio   = newDist / lbPinchDist;
-      lbScale = Math.max(1, Math.min(4, lbScale * ratio));
+      lbScale = Math.max(1, Math.min(4, lbScale * (newDist / lbPinchDist)));
       lbPinchDist = newDist;
       applyZoom();
     }
@@ -274,7 +250,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
     if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 48) {
-      // horizontal swipe
       dx < 0 ? lbNavigate(1) : lbNavigate(-1);
     }
   });
@@ -283,7 +258,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const imgEl = document.getElementById('lb-image');
   imgEl.addEventListener('mousedown', e => {
     if (lbScale <= 1) return;
-    lbDragging = true;
+    lbDragging  = true;
     lbDragStart = { x: e.clientX - lbTranslate.x, y: e.clientY - lbTranslate.y };
     imgEl.style.cursor = 'grabbing';
     e.preventDefault();
@@ -292,7 +267,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!lbDragging) return;
     lbTranslate = { x: e.clientX - lbDragStart.x, y: e.clientY - lbDragStart.y };
     imgEl.style.transition = 'none';
-    imgEl.style.transform  = `translate(${lbTranslate.x}px, ${lbTranslate.y}px) scale(${lbScale})`;
+    imgEl.style.transform  = 'translate(' + lbTranslate.x + 'px, ' + lbTranslate.y + 'px) scale(' + lbScale + ')';
   });
   document.addEventListener('mouseup', () => {
     if (!lbDragging) return;
@@ -305,13 +280,14 @@ document.addEventListener('DOMContentLoaded', function() {
    ██  AUDIO PLAYER
 ══════════════════════════════════════════════ */
 
-let currentAudioCard  = null;  // currently highlighted DOM card
-let currentAudioIndex = -1;    // index in allAudio
+let currentAudioCard  = null;
+let currentAudioIndex = -1;
+let audioEndedWired   = false;
 const audioEl = () => document.getElementById('global-audio');
 
 /**
  * loadAudio()
- * Called by accordion toggle (first open of Music section).
+ * Called when Music section is first opened.
  */
 function loadAudio() {
   const list    = document.getElementById('audio-list');
@@ -335,16 +311,15 @@ function loadAudio() {
       card.setAttribute('aria-label', track.title);
       card.style.animationDelay = (index * 0.05) + 's';
 
-      card.innerHTML = `
-        <div class="audio-play-btn" aria-hidden="true">▶</div>
-        <div class="audio-info">
-          <div class="audio-title">${escHtml(track.title)}</div>
-          <div class="audio-now-playing">Now Playing</div>
-        </div>
-        <div class="eq-bars" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
-      `;
+      card.innerHTML =
+        '<div class="audio-play-btn" aria-hidden="true">▶</div>' +
+        '<div class="audio-info">' +
+          '<div class="audio-title">' + escHtml(track.title) + '</div>' +
+          '<div class="audio-now-playing">♫ Now Playing</div>' +
+        '</div>' +
+        '<div class="eq-bars" aria-hidden="true">' +
+          '<span></span><span></span><span></span><span></span>' +
+        '</div>';
 
       const activate = () => playAudioTrack(card, index);
       card.addEventListener('click', activate);
@@ -355,19 +330,21 @@ function loadAudio() {
       list.appendChild(card);
     });
 
-    // wire audio end → auto-advance
-    audioEl().addEventListener('ended', () => {
-      const nextIndex = (currentAudioIndex + 1) % allAudio.length;
-      const cards = document.querySelectorAll('.audio-card');
-      if (cards[nextIndex]) playAudioTrack(cards[nextIndex], nextIndex);
-    });
+    // wire audio end → auto-advance (once only)
+    if (!audioEndedWired) {
+      audioEndedWired = true;
+      audioEl().addEventListener('ended', () => {
+        const nextIndex = (currentAudioIndex + 1) % allAudio.length;
+        const cards = document.querySelectorAll('.audio-card');
+        if (cards[nextIndex]) playAudioTrack(cards[nextIndex], nextIndex);
+      });
+    }
   });
 }
 
 function playAudioTrack(card, index) {
   const audio = audioEl();
 
-  // same card clicked → toggle play/pause
   if (currentAudioIndex === index) {
     if (audio.paused) {
       audio.play().catch(console.warn);
@@ -381,7 +358,6 @@ function playAudioTrack(card, index) {
     return;
   }
 
-  // different track
   if (currentAudioCard) {
     currentAudioCard.classList.remove('playing', 'paused');
     updatePlayBtn(currentAudioCard, false);
@@ -398,7 +374,6 @@ function playAudioTrack(card, index) {
   card.classList.remove('paused');
   updatePlayBtn(card, true);
 
-  // scroll card into view gently
   card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
@@ -406,6 +381,28 @@ function updatePlayBtn(card, isPlaying) {
   const btn = card.querySelector('.audio-play-btn');
   if (btn) btn.textContent = isPlaying ? '❚❚' : '▶';
 }
+
+/* ══════════════════════════════════════════════
+   HOOK INTO openMod
+   Extend without replacing the original function.
+══════════════════════════════════════════════ */
+(function() {
+  let memoriesLoaded = false;
+  let audioLoaded    = false;
+  const _origOpen = window.openMod;
+
+  window.openMod = function(n) {
+    _origOpen(n);
+    if (n === 'memories' && !memoriesLoaded) {
+      memoriesLoaded = true;
+      loadImages();
+    }
+    if (n === 'music' && !audioLoaded) {
+      audioLoaded = true;
+      loadAudio();
+    }
+  };
+})();
 
 /* ══════════════════════════════════════════════
    UTILITY
